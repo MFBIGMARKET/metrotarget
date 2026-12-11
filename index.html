@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Target Monitor</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#047857"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Targets"><link rel="icon" href="logo-192.png"><link rel="apple-touch-icon" href="logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f3;--cd:#fff;--tx:#12201b;--mu:#66736e;--bd:#e3e7e4;--ac:#047857;--on:#fff;--ok:#047857;--wa:#b45309;--rd:#be123c}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1311;--cd:#151d1a;--tx:#e8eeeb;--mu:#8fa09a;--bd:#25312d;--ac:#34d399;--on:#04211a;--ok:#34d399;--wa:#fbbf24;--rd:#fb7185}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:14.5px/1.45 Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--tx);font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0}a{cursor:pointer}small{color:var(--mu)}
+button,.btn{font:inherit;font-weight:600;background:var(--ac);color:var(--on);border:1px solid var(--ac);border-radius:9px;padding:8px 16px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.g{background:var(--cd);color:var(--tx);border-color:var(--bd)}button.g:hover{background:var(--bg)}button.s{padding:5px 12px;font-size:13px}button:disabled{opacity:.45;cursor:not-allowed}
+input,select{font:inherit;padding:8px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--cd);color:var(--tx);width:100%;min-height:38px}
+input[type=file]{display:none}label.btn{margin:0;color:var(--on);font-size:inherit;font-weight:600}label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px;font-weight:500}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+.sb{position:sticky;top:0;height:100vh;background:var(--cd);border-right:1px solid var(--bd);padding:20px 12px;display:flex;flex-direction:column}
+.sb nav{display:flex;flex-direction:column;gap:2px;margin:20px 0;flex:1}
+.sb a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;color:var(--mu);font-weight:500}
+.sb a:hover{background:var(--bg);color:var(--tx)}.sb a.on{background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac);font-weight:600}
+.sb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.br{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:0 6px}.lg2{width:26px;height:26px;border-radius:8px;background:var(--ac);display:inline-block;flex:none}
+.tp{display:flex;justify-content:space-between;align-items:center;padding:12px 32px;background:var(--cd);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10}
+.tp.mo{display:none}.ua{display:flex;align-items:center;gap:12px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 32px 56px;width:100%}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.ph h1{font-size:24px;letter-spacing:-.02em;font-weight:700}.sub{margin:2px 0 0;font-size:13px;color:var(--mu)}.bk{margin-bottom:10px}
+.fl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.fl select,.fl input{width:auto;min-width:160px}
+.card,.hero,.kp>div{background:var(--cd);border:1px solid var(--bd);border-radius:12px;box-shadow:0 1px 2px rgba(15,32,27,.04)}
+.card{padding:18px}.tc{padding:0;overflow:hidden}.ct{font-size:14px;font-weight:600;padding:16px 18px 4px}
+.hero{display:grid;grid-template-columns:1fr 1fr auto;gap:6px 32px;align-items:end;padding:22px 24px;margin-bottom:12px}
+.hero span,.kp span{display:block;color:var(--mu);font-size:12.5px;margin-bottom:2px}.hero b{font-size:32px;letter-spacing:-.025em;font-weight:700;line-height:1.15}
+.hero .hp{text-align:right}.hero .hp b{color:var(--ac)}.hero .bar{grid-column:1/-1;margin-top:10px}
+.bar{height:8px;background:var(--bd);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:99px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kp>div{padding:14px 18px}.kp b{font-size:21px;font-weight:650;display:block;letter-spacing:-.01em}.kp small{font-size:12px}
+.sh{font-size:15px;font-weight:600;margin:28px 0 12px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.cc{cursor:pointer;transition:border-color .15s,transform .15s}.cc:hover{border-color:var(--c);transform:translateY(-1px)}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:14px}.ch b{font-size:15px}.ch em{margin-left:auto;font-style:normal;font-size:22px;font-weight:700;color:var(--c)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c)}.cc .bar i{background:var(--c)}
+.cs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.cs span{display:block;color:var(--mu);font-size:12px}.cs b{font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}.two>.card{margin:0}
+.lr{padding:10px 10px;border-radius:9px;cursor:pointer;margin:0 -10px}.lr:hover,.lr.on{background:var(--bg)}
+.lt{display:flex;justify-content:space-between;margin-bottom:6px}.lt span{color:var(--mu)}.lr small{display:block;margin-top:5px;font-size:12px}
+.tbar{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--bd);flex-wrap:wrap}.se{max-width:300px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:3px;gap:2px;max-width:100%;overflow-x:auto}
+.seg button{background:transparent;border:0;color:var(--mu);padding:5px 12px;border-radius:7px;font-size:13px}.seg button.on{background:var(--cd);color:var(--tx);box-shadow:0 1px 2px #0002}.seg i{font-style:normal;opacity:.6;margin-left:4px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}tr:last-child td{border-bottom:0}
+th{font-size:12px;color:var(--mu);font-weight:600;background:color-mix(in srgb,var(--bd) 35%,transparent)}th[onclick]{cursor:pointer;user-select:none}
+td.n,th.n{text-align:right}td.nm{font-weight:600}tbody tr:hover td{background:color-mix(in srgb,var(--bd) 20%,transparent)}
+td select,td input{min-width:130px;padding:5px 10px;min-height:32px}
+.mini{display:inline-block;width:56px;height:6px;background:var(--bd);border-radius:9px;vertical-align:middle;margin-right:8px;overflow:hidden}.mini i{display:block;height:100%;background:var(--ac)}
+.bd{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:color-mix(in srgb,currentColor 12%,transparent)}
+.Achieved{color:var(--ok)}.Inprogress{color:var(--wa)}.Notstarted{color:var(--rd)}.er{color:var(--rd);font-size:13px}
+.em{display:flex;flex-direction:column;align-items:center;gap:4px;padding:44px 16px;text-align:center;color:var(--mu)}.em b{color:var(--tx);font-size:15px}
+.note{padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--wa) 12%,transparent);border:1px solid color-mix(in srgb,var(--wa) 35%,transparent);margin-bottom:12px;font-size:13.5px}
+.hint{color:var(--mu);font-size:13px;margin:0 0 14px;max-width:760px}.mt{margin-top:12px}
+.mb{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.md{background:var(--cd);border-radius:14px;padding:22px;width:100%;max-width:400px}.md h3{font-size:17px}.r{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+#t{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 18px;border-radius:9px;display:none;z-index:99;font-weight:500}
+@media(max-width:899px){
+.app{display:block}.tp.mo{display:flex}.tp{padding:10px 16px}
+.sb{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;border-right:0;border-top:1px solid var(--bd)}
+.sb .br,.sb .sf{display:none}.sb nav{flex-direction:row;margin:0;width:100%;gap:0}.sb a{flex:1;flex-direction:column;gap:2px;padding:6px 0;font-size:11px;justify-content:center}
+.wrap{padding:16px 16px 92px}.ph h1{font-size:21px}.fl{width:100%}.fl>*{flex:1;min-width:0!important;width:auto}.fl .se{max-width:none}
+.hero{grid-template-columns:1fr 1fr;padding:16px;gap:6px 16px}.hero b{font-size:22px}.hero .hp{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;text-align:left;order:3}.hero .hp span{margin:0}.hero .bar{order:4}
+.kp{grid-template-columns:1fr 1fr;gap:8px}.kp>div{padding:12px 14px}.kp b{font-size:18px}.two{grid-template-columns:1fr;margin-top:20px}.sh{margin-top:22px}
+.cg{grid-template-columns:1fr}.se{max-width:none;flex:1 1 100%}.tbar{padding:12px}
+.rs tr:first-child{display:none}.rs tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px 14px;border-bottom:1px solid var(--bd)}.rs tr:last-child{border-bottom:0}
+.rs td{border:0;padding:0;white-space:normal;text-align:left!important}.rs td::before{content:attr(data-l);display:block;font-size:11px;color:var(--mu)}.rs td[data-l=""]::before{display:none}
+.rs td.nm{grid-column:1/-1;font-size:15px}.rs td.nm::before{display:none}.rs td select,.rs td input{width:100%;min-width:0}
+#t{bottom:90px}}
+
+img.lg2{background:none;border-radius:0;display:block}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.si{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;cursor:pointer}.si:hover,.si.on{border-color:var(--ac)}.si.on{background:color-mix(in srgb,var(--ac) 6%,var(--cd))}.si small{display:block;margin-top:6px;font-size:12px}
+.clk{cursor:pointer}.ct small{font-weight:400}
+.upl{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.upl .hint{margin:2px 0 0}.tbar .fl select{min-width:140px}
+.lw{min-height:100vh;display:grid;grid-template-columns:minmax(420px,1.05fr) 1fr;background:var(--cd)}
+.lp{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 12% 8%,#0f766e 0,transparent 60%),radial-gradient(700px 500px at 95% 100%,#065f46 0,transparent 55%),#052e26;color:#fff;padding:36px 52px;display:flex;flex-direction:column;justify-content:space-between}
+.lp::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.lp>*{position:relative}.lp .br{padding:0;font-size:16px}.lc{color:rgba(255,255,255,.5)}
+.pv{display:flex;flex-direction:column;gap:14px;max-width:400px;margin:auto 0}
+.pv>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 18px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 24px 40px -24px rgba(0,0,0,.6)}
+.pc1 .pt{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.7)}.pc1 .pt em{font-style:normal}.pc1>b{display:block;font-size:30px;letter-spacing:-.02em;margin:4px 0 10px}.pc1 small{display:block;margin-top:8px;color:rgba(255,255,255,.65)}
+.pv .bar{background:rgba(255,255,255,.16)}.pv .bar i{background:#6ee7b7}
+.pc2{margin-left:44px;display:flex;flex-direction:column;gap:12px}.pr{display:grid;grid-template-columns:64px 1fr 36px;gap:12px;align-items:center;font-size:12.5px}.pr b{text-align:right}
+.pc3{margin-right:44px;display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px!important}.pc3 span{font-size:12.5px;background:rgba(255,255,255,.1);border-radius:99px;padding:4px 12px}.pc3 b{margin-left:8px;color:#6ee7b7}
+.lf{display:flex;flex-direction:column;justify-content:center;width:100%;max-width:400px;margin:0 auto;padding:40px 28px}
+.lh{margin-bottom:26px}.lh img{margin-bottom:18px;display:block}.lh h2{font-size:28px;letter-spacing:-.02em;font-weight:700}.lh p{margin:6px 0 0;color:var(--mu)}
+.lf .seg{display:flex;margin-bottom:2px}.lf .seg button{flex:1;padding:8px}
+.pw{position:relative}.pw input{padding-right:68px}.pw button{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mu);padding:4px 10px;font-size:13px;font-weight:600}
+.go{width:100%;min-height:46px;font-size:15px;margin-top:6px}.fe{color:var(--rd);font-size:13px;min-height:20px;margin-top:8px}
+.demo{margin-top:30px;padding:12px 14px;border:1px dashed var(--bd);border-radius:10px;font-size:12.5px;color:var(--mu);display:flex;flex-direction:column;gap:2px}.demo b{color:var(--tx)}
+@media(max-width:899px){.lw{grid-template-columns:1fr}.lp{padding:16px 20px;flex-direction:row;align-items:center}.pv,.lp .lc{display:none}.lf{padding:28px 20px 40px;max-width:440px}.lh h2{font-size:24px}.upl .fl{width:100%}.sg{grid-template-columns:1fr}.tbar .fl{width:100%}.tbar .seg{width:100%}}
+</style></head><body>
+<div id="app"></div><div id="m"></div><div id="t"></div>
+<script>
+const K='ctm_v2',MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],CC=['#0b5d4b','#b45309','#4f5fb0','#9d2f6b','#0e7490'];
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nc=s=>String(s||'').trim().toUpperCase(),inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),NOW=new Date(),CUR=ym(NOW);
+const nextM=m=>{let[y,k]=m.split('-').map(Number);return k==12?(y+1)+'-01':y+'-'+String(k+1).padStart(2,'0')},prevM=m=>{let[y,k]=m.split('-').map(Number);return k==1?(y-1)+'-12':y+'-'+String(k-1).padStart(2,'0')};
+const mlabel=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4);
+function seed(){let s=7;const R=()=>(s=(s*9301+49297)%233280)/233280,LO=['Kannur','Thalassery','Taliparamba','Payyannur'];
+ const cl=[{id:1,name:'CLASS-A',target:5000},{id:2,name:'CLASS-B',target:3000},{id:3,name:'CLASS-C',target:1000}];
+ const st=[{id:1,name:'Anil',pin:'1111',active:1},{id:2,name:'Binu',pin:'2222',active:1},{id:3,name:'Cini',pin:'3333',active:1}];
+ const nm=['ARUN LAL','SUBAIR AP','JAYACHANDRAN','THOMAS','ONE FRUITS','Y THOMAS','CATERING','BABU K','CHANDRAN P','DEVASSY M','EAPEN','FRANCIS','GOPI N','HARI','ISMAIL','JOSE'];
+ const cu=[],T={},T2={},S1={},S2={};
+ for(let i=0;i<32;i++){const code='MCC'+(3000+i*37);cu.push({code,name:nm[i%16]+(i>=16?' STORES':''),active:1});
+  const c=cl[i%3],r=R(),p=r<.15?0:r*1.4,o=()=>({cls:c.name,amt:c.target,staff:(i%3)+1,loc:LO[(i*7)%4]});
+  T[code]=o();T2[code]=o();S1[code]=Math.round(c.target*(R()<.1?0:R()*1.3));S2[code]=Math.round(c.target*p*NOW.getDate()/30)}
+ return{classes:cl,customers:cu,staff:st,targets:{[CUR]:T,[prevM(CUR)]:T2},sales:{[CUR]:S2,[prevM(CUR)]:S1},log:[],synced:new Date().toISOString(),nid:4,ncl:4}}
+function load(){try{return JSON.parse(localStorage.getItem(K))||seed()}catch(e){return seed()}}
+function save(){localStorage.setItem(K,JSON.stringify(D))}
+let D=load();save();
+let S={role:null,user:null,tab:'dash',month:CUR,dv:0,cls:'',sv:'',q:'',f:'',loc:'',sk:'pc',sd:-1,us:'',tf:''},P=null;
+function toast(x){const t=$('#t');t.textContent=x;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function rows(m,sid,nl){const T=D.targets[m]||{},Sl=D.sales[m]||{};
+ return Object.entries(T).filter(([c,t])=>(!sid||t.staff==sid)&&(nl||!S.loc||(t.loc||'Unspecified')==S.loc)).map(([c,t])=>{const cu=D.customers.find(x=>x.code==c)||{},a=Sl[c]||0;
+  return{code:c,name:cu.name||c,cls:t.cls,loc:t.loc||'Unspecified',tg:t.amt,ac:a,bal:Math.max(t.amt-a,0),pc:pct(a,t.amt),staff:t.staff,sn:(D.staff.find(u=>u.id==t.staff)||{}).name||'Unassigned',st:a>=t.amt?'Achieved':a>0?'In progress':'Not started'}})}
+const sum=r=>({tg:r.reduce((s,x)=>s+x.tg,0),ac:r.reduce((s,x)=>s+x.ac,0),n:r.length,done:r.filter(x=>x.st=='Achieved').length});
+function dleft(){if(S.month!=CUR)return 0;return new Date(NOW.getFullYear(),NOW.getMonth()+1,0).getDate()-NOW.getDate()+1}
+const k=(l,v,s)=>`<div><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`;
+function kpis(r){const s=sum(r),p=pct(s.ac,s.tg),d=dleft(),b=Math.max(s.tg-s.ac,0),nl=new Set(r.map(x=>x.loc)).size;
+ return`<div class="hero"><div><span>Total target</span><b>${inr(s.tg)}</b></div><div><span>Achieved</span><b>${inr(s.ac)}</b></div><div class="hp"><span>Achievement</span><b>${p.toFixed(1)}%</b></div><div class="bar"><i style="width:${Math.min(p,100)}%"></i></div></div>
+<div class="kp">${k('Balance to target',inr(b))}${k('Customers achieved',s.done+' of '+s.n)}${k('Locations',nl)}${d?k('Needed per day',inr(b/d),d+' days left'):k('Month',S.month>CUR?'Upcoming':'Closed')}</div>`}
+function months(){const a=new Set([...Object.keys(D.targets),CUR,nextM(CUR)]);return[...a].sort().reverse()}
+function msel(){return`<select onchange="S.month=this.value;rst();S.loc='';go()" aria-label="Month">${months().map(m=>`<option value="${m}"${m==S.month?' selected':''}>${mlabel(m)}</option>`).join('')}</select>`}
+function go(){S.role?(S.role=='admin'?admin():staff()):login();dl()}
+function login(){$('#app').innerHTML=`<div class="lw"><aside class="lp"><div class="br">${LG('lg2',34)}<span>Target Monitor</span></div>
+<div class="pv"><div class="pc1"><div class="pt"><span>Achieved this month</span><em>Dec 2026</em></div><b>₹4,82,300</b><div class="bar"><i style="width:72%"></i></div><small>72% of ₹6,70,000 target</small></div>
+<div class="pc2"><div class="pr"><span>CLASS-A</span><div class="bar"><i style="width:81%"></i></div><b>81%</b></div><div class="pr"><span>CLASS-B</span><div class="bar"><i style="width:64%"></i></div><b>64%</b></div><div class="pr"><span>CLASS-C</span><div class="bar"><i style="width:58%"></i></div><b>58%</b></div></div>
+<div class="pc3"><span>Kannur<b>74%</b></span><span>Thalassery<b>69%</b></span><span>Payyannur<b>66%</b></span></div></div><small class="lc">Customer target monitoring</small></aside>
+<div class="lf"><div class="lh">${LG('lg3',48)}<h2>Welcome back</h2><p>Sign in to continue.</p></div><div class="seg"><button id="ba" onclick="lt('a')">Admin</button><button id="bs" onclick="lt('s')">Staff</button></div><div id="lf"></div>
+<div class="demo"><b>Demo access</b><span>Admin: admin@demo.com / admin123</span><span>Staff PINs: Anil 1111 · Binu 2222 · Cini 3333</span></div></div></div>`;lt('a')}
+function lt(w){$('#ba').className=w=='a'?'on':'';$('#bs').className=w=='s'?'on':'';
+ $('#lf').innerHTML=w=='a'?`<label>Email</label><input id="e" type="email" value="admin@demo.com" autocomplete="username"><label>Password</label><div class="pw"><input id="p" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')doA()"><button type="button" onclick="tp()">Show</button></div><div class="fe" id="fe" role="alert"></div><button class="go" onclick="doA()">Sign in</button>`
+ :`<label>Staff name</label><select id="u">${D.staff.filter(x=>x.active).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><label>PIN</label><div class="pw"><input id="p" type="password" inputmode="numeric" maxlength="4" onkeydown="if(event.key=='Enter')doS()"><button type="button" onclick="tp()">Show</button></div><div class="fe" id="fe" role="alert"></div><button class="go" onclick="doS()">Sign in</button>`}
+function doA(){if($('#e').value.trim()=='admin@demo.com'&&$('#p').value=='admin123'){S.role='admin';S.tab='dash';go()}else $('#fe').textContent='Incorrect email or password.'}
+function doS(){const u=D.staff.find(x=>x.id==$('#u').value);if(u&&u.pin==$('#p').value){S.role='staff';S.user=u;rst();go()}else $('#fe').textContent='Incorrect PIN. Try again.'}
+function out(){S={role:null,user:null,tab:'dash',month:CUR,dv:0,cls:'',sv:'',q:'',f:'',loc:'',sk:'pc',sd:-1,us:'',tf:''};go()}
+function hdr(t){return`<header><div><b>${t}</b><small>Data as of ${new Date(D.synced).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}${Date.now()-new Date(D.synced)>864e5?' · <span class="er">older than 24 hours</span>':''}</small></div><button class="g s" onclick="out()">Sign out</button></header>`}
+function cards(r){const names=D.classes.map(c=>c.name).filter(n=>r.some(x=>x.cls==n));
+ if(!r.length)return`<section class="card em"><b>No customers to show</b><span>${S.loc?'No targeted customers in this location.':'No targets set for '+mlabel(S.month)+' yet.'}</span></section>`;
+ return`<div class="cg">${names.map(n=>{const s=sum(r.filter(x=>x.cls==n)),p=pct(s.ac,s.tg),c=CC[D.classes.findIndex(x=>x.name==n)%CC.length];
+  return`<div class="card cc" style="--c:${c}" data-c="${esc(n)}" onclick="pc(this)" onkeydown="if(event.key=='Enter')pc(this)" tabindex="0" role="button"><div class="ch"><span class="dot"></span><b>${esc(n)}</b><em>${p.toFixed(0)}%</em></div><div class="bar"><i style="width:${Math.min(p,100)}%"></i></div><div class="cs"><div><span>Target</span><b>${inr(s.tg)}</b></div><div><span>Achieved</span><b>${inr(s.ac)}</b></div><div><span>Customers</span><b>${s.done}/${s.n}</b></div></div></div>`}).join('')}</div>`}
+function detail(){const ad=S.role=='admin',sid=ad?(S.sv||null):S.user.id,all=rows(S.month,sid),rr=all.filter(x=>!S.cls||x.cls==S.cls),cn=x=>rr.filter(y=>!x||y.st==x).length,cs=D.classes.map(c=>c.name).filter(n=>all.some(x=>x.cls==n)||n==S.cls);
+ let sb='';if(ad&&S.cls){const al=rows(S.month).filter(x=>x.cls==S.cls);
+  sb=`<h2 class="sh">Staff in ${esc(S.cls)}</h2><div class="sg">${D.staff.map(u=>{const s=sum(al.filter(x=>x.staff==u.id));if(!s.n)return'';const p=pct(s.ac,s.tg);
+   return`<div class="si${S.sv==u.id?' on':''}" data-s="${u.id}" onclick="ps2(this)" onkeydown="if(event.key=='Enter')ps2(this)" tabindex="0"><div class="lt"><b>${esc(u.name)}</b><span>${p.toFixed(0)}%</span></div><div class="bar"><i style="width:${Math.min(p,100)}%"></i></div><small>${inr(s.ac)} of ${inr(s.tg)} · ${s.done}/${s.n} achieved</small></div>`}).join('')}</div><h2 class="sh">Customers</h2>`}
+ return`${kpis(rr)}${sb}<section class="card tc${sb?'':' mt'}"><div class="tbar"><input class="se" placeholder="Search name or code" value="${esc(S.q)}" oninput="S.q=this.value;tb()"><div class="fl"><select onchange="S.cls=this.value;go()" aria-label="Class"><option value="">All classes</option>${cs.map(n=>`<option${n==S.cls?' selected':''}>${esc(n)}</option>`).join('')}</select>${ad?`<select onchange="S.sv=this.value?+this.value:'';go()" aria-label="Staff"><option value="">All staff</option>${D.staff.map(u=>`<option value="${u.id}"${u.id==S.sv?' selected':''}>${esc(u.name)}</option>`).join('')}</select>`:''}</div><div class="seg">${['','Achieved','In progress','Not started'].map(x=>`<button class="${S.f==x?'on':''}" onclick="S.f='${x}';go()">${x||'All'}<i>${cn(x)}</i></button>`).join('')}</div></div><div id="tb" class="tw"></div></section>`}
+function tb(){const ad=S.role=='admin',sid=ad?(S.sv||null):S.user.id,q=S.q.toLowerCase();
+ const r=rows(S.month,sid).filter(x=>(!S.cls||x.cls==S.cls)&&(!S.f||x.st==S.f)&&(x.name.toLowerCase().includes(q)||x.code.toLowerCase().includes(q))).sort((x,y)=>{const u=x[S.sk],v=y[S.sk];return(typeof u=='string'?u.localeCompare(v):u-v)*S.sd});
+ const H=[['name','Customer'],['code','Code'],['loc','Location']].concat(ad?[['sn','Staff']]:[],[['tg','Target','n'],['ac','Achieved','n'],['bal','Balance','n'],['pc','Progress','n'],['st','Status']]);
+ $('#tb').innerHTML=r.length?`<table class="rs"><tr>${H.map(h=>`<th class="${h[2]||''}" onclick="so('${h[0]}')">${h[1]}${S.sk==h[0]?(S.sd>0?' ↑':' ↓'):''}</th>`).join('')}</tr>${r.map(x=>`<tr><td class="nm">${esc(x.name)}</td><td>${esc(x.code)}</td><td>${esc(x.loc)}</td>${ad?`<td>${esc(x.sn)}</td>`:''}<td class="n">${inr(x.tg)}</td><td class="n">${inr(x.ac)}</td><td class="n">${inr(x.bal)}</td><td class="n"><span class="mini"><i style="width:${Math.min(x.pc,100)}%"></i></span>${x.pc.toFixed(0)}%</td><td><span class="bd ${x.st.replace(' ','')}">${x.st}</span></td></tr>`).join('')}</table>`:`<div class="em"><b>No customers match</b><span>Try a different search, class or status.</span></div>`;dl()}
+function staff(){const sid=S.user.id,r=rows(S.month,sid);
+ $('#app').innerHTML=`<header class="tp"><div class="br">${LG('lg2',28)}Target Monitor</div><div class="ua"><span>${esc(S.user.name)}</span><button class="g s" onclick="out()">Sign out</button></div></header><main class="wrap">${S.dv?ph(dt(),flt(sid))+detail():ph('Overview',flt(sid))+kpis(r)+'<h2 class="sh">Classes</h2>'+cards(r)+'<div class="mt">'+locs(sid)+'</div>'}</main>`;if(S.dv)tb()}
+const TABS=[['dash','Dashboard'],['cust','Customers'],['tgt','Targets'],['cls','Classes'],['stf','Staff'],['sal','Sales']];
+function admin(){const B={dash:dashTab,cust:custTab,tgt:tgtTab,cls:clsTab,stf:stfTab,sal:salTab}[S.tab]();
+ $('#app').innerHTML=`<div class="app"><aside class="sb"><div class="br">${LG('lg2',28)}Target Monitor</div><nav>${TABS.map(t=>`<a class="${S.tab==t[0]?'on':''}" tabindex="0" onclick="S.tab='${t[0]}';rst();S.loc='';go()"><svg viewBox="0 0 24 24">${ICON[t[0]]}</svg><span>${t[1]}</span></a>`).join('')}</nav><div class="sf"><button class="g s" onclick="out()">Sign out</button></div></aside><div><header class="tp mo"><div class="br">${LG('lg2',28)}Target Monitor</div><button class="g s" onclick="out()">Sign out</button></header><main class="wrap">${B}</main></div></div>`;
+ if(S.tab=='cust')cl2();if(S.dv&&S.tab=='dash')tb()}
+function cl2(){const q=S.q.toLowerCase(),r=D.customers.filter(c=>c.code.toLowerCase().includes(q)||c.name.toLowerCase().includes(q));
+ $('#cl').innerHTML=r.length?`<table class="rs"><tr><th>Customer</th><th>Code</th><th>Status</th><th></th></tr>${r.map(c=>`<tr><td class="nm">${esc(c.name)}</td><td>${esc(c.code)}</td><td>${c.active?'Active':'Inactive'}</td><td class="n"><button class="g s" data-c="${esc(c.code)}" onclick="fCust(this.dataset.c)">Edit</button></td></tr>`).join('')}</table>`:`<div class="em"><b>No customers found</b><span>Add a customer or change the search.</span></div>`;dl()}
+function modal(t,fs,ok){$('#m').innerHTML=`<div class="mb"><div class="md"><h3>${t}</h3>${fs.map(f=>`<label>${f.l}</label>${f.o?`<select id="f_${f.k}">${f.o.map(o=>`<option value="${esc(o[0])}"${o[0]==f.v?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`:`<input id="f_${f.k}" value="${esc(f.v)}"${f.d?' disabled':''}>`}`).join('')}<div class="r"><button class="g" onclick="$('#m').innerHTML=''">Cancel</button><button onclick="mok()">Save changes</button></div></div></div>`;
+ window.mok=()=>{const v={};fs.forEach(f=>v[f.k]=$('#f_'+f.k).value.trim());if(ok(v)!==false){save();$('#m').innerHTML='';go();toast('Saved')}}}
+const AC=[[1,'Active'],[0,'Inactive']];
+function fCust(c){const x=D.customers.find(y=>y.code==c)||{code:'',name:'',active:1};
+ modal(c?'Edit customer':'Add customer',[{k:'code',l:'Member code',v:x.code,d:!!c},{k:'name',l:'Name',v:x.name},{k:'active',l:'Status',v:x.active,o:AC}],v=>{const code=nc(v.code);if(!code||!v.name){toast('Code and name are required');return false}
+  if(c){x.name=v.name;x.active=+v.active}else{if(D.customers.some(y=>y.code==code)){toast('This code already exists');return false}D.customers.push({code,name:v.name,active:+v.active})}})}
+function fCls(id){const x=D.classes.find(y=>y.id==id)||{name:'',target:''};
+ modal(id?'Edit class':'Add class',[{k:'name',l:'Class name (e.g. CLASS-D)',v:x.name,d:!!id},{k:'target',l:'Monthly target amount',v:x.target}],v=>{const a=+v.target,n=v.name.toUpperCase();if(!n||!(a>0)){toast('Enter a name and an amount above 0');return false}
+  if(id)x.target=a;else{if(D.classes.some(y=>y.name==n)){toast('This class already exists');return false}D.classes.push({id:D.ncl++,name:n,target:a})}})}
+function fStf(id){const x=D.staff.find(y=>y.id==id)||{name:'',pin:'',active:1};
+ modal(id?'Edit staff':'Add staff',[{k:'name',l:'Name',v:x.name},{k:'pin',l:'PIN (4 digits)',v:x.pin},{k:'active',l:'Status',v:x.active,o:AC}],v=>{if(!v.name||!/^\d{4}$/.test(v.pin)){toast('Enter a name and a 4-digit PIN');return false}
+  if(D.staff.some(y=>y.id!=id&&y.name.toLowerCase()==v.name.toLowerCase())){toast('This name already exists');return false}
+  if(id){x.name=v.name;x.pin=v.pin;x.active=+v.active}else D.staff.push({id:D.nid++,name:v.name,pin:v.pin,active:+v.active})})}
+function csv(t){const o=[];let r=[],f='',q=false;t=t.replace(/^\uFEFF/,'');
+ for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}
+  else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()))o.push(r);r=[]}else f+=c}
+ r.push(f);if(r.some(x=>x.trim()))o.push(r);return o}
+function readFile(inp,cb){const f=inp.files[0];if(!f)return;const R=new FileReader();R.onload=()=>cb(csv(R.result));R.readAsText(f);inp.value=''}
+function tgtTab(){const T=D.targets[S.month]||{},act=D.staff.filter(u=>u.active);if(!S.us&&act.length)S.us=act[0].id;
+ const es=Object.entries(T).filter(([c,t])=>!S.tf||t.staff==S.tf),ls=[...new Set(Object.values(T).map(t=>t.loc).filter(Boolean))],sname=id=>(D.staff.find(u=>u.id==id)||{}).name||'';
+ return ph('Monthly targets',msel())
+ +`<section class="card upl" style="margin-bottom:12px"><div><b>Upload targets</b><p class="hint">Choose the staff member, then upload a CSV with MemberCode, Class and Location (optional) for ${mlabel(S.month)}. Uploading again replaces only that staff member's targets for the month.</p></div><div class="fl"><select onchange="S.us=+this.value" aria-label="Upload for">${act.map(u=>`<option value="${u.id}"${u.id==S.us?' selected':''}>${esc(u.name)}</option>`).join('')}</select><button class="g" onclick="tpl()">Template</button><label class="btn">Upload CSV<input type="file" accept=".csv" onchange="readFile(this,pT)"></label></div></section>`
+ +(P&&P.m==S.month?`<section class="card" style="margin-bottom:12px"><b>Preview for ${esc(sname(P.sid))}, ${mlabel(P.m)}</b><p class="hint" style="margin:4px 0 8px">${P.ok.length} valid rows${P.err.length?`, <span class="er">${P.err.length} with problems (skipped)</span>`:''}${P.newc?`, ${P.newc} new customers will be added`:''}.</p>${P.err.slice(0,8).map(e=>`<div class="er">${esc(e)}</div>`).join('')}<div class="r"><button class="g" onclick="P=null;go()">Discard</button><button onclick="aT()"${P.ok.length?'':' disabled'}>Apply ${P.ok.length} rows</button></div></section>`:'')
+ +`<section class="card tc"><div class="tbar"><b>${es.length} customers</b><select onchange="S.tf=this.value?+this.value:'';go()" aria-label="Staff filter"><option value="">All staff</option>${D.staff.map(u=>`<option value="${u.id}"${u.id==S.tf?' selected':''}>${esc(u.name)}</option>`).join('')}</select></div><div class="tw">${es.length?`<datalist id="ll">${ls.map(l=>`<option value="${esc(l)}">`).join('')}</datalist><table class="rs"><tr><th>Customer</th><th>Code</th><th>Class</th><th>Location</th><th>Staff</th></tr>${es.map(([c,t])=>`<tr><td class="nm">${esc((D.customers.find(x=>x.code==c)||{}).name||c)}</td><td>${esc(c)}</td><td><select onchange="eT('${c}','cls',this.value)">${D.classes.map(x=>`<option${x.name==t.cls?' selected':''}>${x.name}</option>`).join('')}</select></td><td><input list="ll" value="${esc(t.loc||'')}" placeholder="Add location" onchange="eT('${c}','loc',this.value)"></td><td><select onchange="eT('${c}','staff',this.value)">${D.staff.map(u=>`<option value="${u.id}"${u.id==t.staff?' selected':''}>${esc(u.name)}</option>`).join('')}</select></td></tr>`).join('')}</table>`:'<div class="em"><b>No targets to show</b><span>Choose a staff member and upload their CSV.</span></div>'}</div></section>`}
+function eT(c,f,v){const t=D.targets[S.month][c];if(f=='cls'){t.cls=v;t.amt=D.classes.find(x=>x.name==v).target}else if(f=='loc')t.loc=v.trim();else{t.staff=+v;save();go()}save();toast('Saved')}
+function pT(a){const sid=+S.us;if(!sid){toast('Add an active staff member first');return}
+ const h=a[0].map(x=>x.trim().toLowerCase()),ic=h.indexOf('membercode'),il=h.indexOf('class'),io=h.indexOf('location'),T=D.targets[S.month]||{},ok=[],err=[],seen=new Set();let newc=0;
+ if(ic<0||il<0){toast('The CSV needs the headers MemberCode and Class');return}
+ a.slice(1).forEach((r,i)=>{const code=nc(r[ic]),cn=String(r[il]||'').trim().toUpperCase(),n=i+2;
+  if(!code){err.push('Row '+n+': member code is empty');return}
+  if(seen.has(code)){err.push('Row '+n+': '+code+' is repeated');return}seen.add(code);
+  const c=D.classes.find(x=>x.name==cn);if(!c){err.push('Row '+n+': class "'+r[il]+'" does not exist');return}
+  const ex=T[code];if(ex&&ex.staff&&ex.staff!=sid){err.push('Row '+n+': '+code+' is already assigned to '+((D.staff.find(u=>u.id==ex.staff)||{}).name||'another staff member'));return}
+  if(!D.customers.some(x=>x.code==code))newc++;ok.push({code,cls:c.name,amt:c.target,loc:io>=0&&r[io]&&r[io].trim()?r[io].trim():null})});
+ P={m:S.month,sid,ok,err,newc};go()}
+function aT(){const m=P.m,sid=P.sid,T=D.targets[m]||{},sn=(D.staff.find(u=>u.id==sid)||{}).name;
+ if(Object.values(T).some(t=>t.staff==sid)&&!confirm('This replaces the existing targets of '+sn+' for '+mlabel(m)+'. Continue?'))return;
+ const old=D.targets[prevM(m)]||{};Object.keys(T).forEach(c=>{if(T[c].staff==sid)delete T[c]});
+ P.ok.forEach(x=>{if(!D.customers.some(c=>c.code==x.code))D.customers.push({code:x.code,name:x.code,active:1});
+  T[x.code]={cls:x.cls,amt:x.amt,staff:sid,loc:x.loc!=null?x.loc:((old[x.code]||{}).loc||'')}});
+ D.targets[m]=T;D.sales[m]=D.sales[m]||{};P=null;save();go();toast('Targets saved for '+sn)}
+function salTab(){const mn=MN[+S.month.slice(5)-1];return ph('Sales refresh',msel()+`<label class="btn">Upload CSV<input type="file" accept=".csv" onchange="readFile(this,pS)"></label>`)
+ +`<p class="hint">CSV needs MemberCode plus ${mn}Amount (as in the SQL view) or Amount. Only members with a target in ${mlabel(S.month)} are saved; everyone else is ignored. Members missing from the file keep their last amount.</p><section class="card tc"><h3 class="ct">Recent refreshes</h3><div class="tw">${D.log.length?`<table class="rs"><tr><th>When</th><th>Month</th><th class="n">Updated</th><th class="n">Ignored</th><th class="n">Not in file</th></tr>${D.log.map(l=>`<tr><td>${new Date(l.t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</td><td>${mlabel(l.m)}</td><td class="n">${l.u}</td><td class="n">${l.i}</td><td class="n">${l.x}</td></tr>`).join('')}</table>`:'<div class="em"><b>No refresh yet</b><span>Upload a sales CSV to update achieved amounts.</span></div>'}</div></section><p class="mt"><button class="g s" onclick="if(confirm('Delete all changes and restore sample data?')){localStorage.removeItem(K);D=load();save();out()}">Reset sample data</button></p>`}
+function pS(a){const h=a[0].map(x=>x.trim().toLowerCase()),ic=h.indexOf('membercode'),mc=MN[+S.month.slice(5)-1].toLowerCase()+'amount';let ia=h.indexOf(mc);if(ia<0)ia=h.indexOf('amount');const inn=h.indexOf('membername');
+ if(ic<0||ia<0){toast('The CSV needs MemberCode and '+MN[+S.month.slice(5)-1]+'Amount (or Amount)');return}
+ const T=D.targets[S.month];if(!T){toast('Upload targets for this month first');return}
+ const Sl=D.sales[S.month]=D.sales[S.month]||{},seen=new Set();let u=0,i=0;
+ a.slice(1).forEach(r=>{const c=nc(r[ic]);if(!c)return;seen.add(c);const v=parseFloat(String(r[ia]).replace(/,/g,''));
+  if(!T[c]||isNaN(v)){i++;return}Sl[c]=v;u++;
+  if(inn>=0&&r[inn]){const cu=D.customers.find(x=>x.code==c);if(cu&&cu.name==cu.code)cu.name=r[inn].trim()}});
+ const x=Object.keys(T).filter(c=>!seen.has(c)).length;D.log.unshift({t:new Date().toISOString(),m:S.month,u,i,x});D.log=D.log.slice(0,10);D.synced=new Date().toISOString();save();go();toast(u+' members updated')}
+const pct=(a,b)=>b?a/b*100:0;
+const ICON={dash:'<path d="M3 3h8v8H3zM13 3h8v5h-8zM13 11h8v10h-8zM3 14h8v7H3z"/>',cust:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7M22 20c0-3-1.5-5-4-5.8"/>',tgt:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/>',cls:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',stf:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17c0-2 2-3 4-3s4 1 4 3"/>',sal:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'};
+function lsel(sid){const ls=[...new Set(Object.values(D.targets[S.month]||{}).filter(t=>!sid||t.staff==sid).map(t=>t.loc||'Unspecified'))].sort();
+ return`<select onchange="S.loc=this.value;go()" aria-label="Location"><option value="">All locations</option>${ls.map(l=>`<option${l==S.loc?' selected':''}>${esc(l)}</option>`).join('')}</select>`}
+const flt=sid=>msel()+lsel(sid);
+function ph(t,fl){const st=Date.now()-new Date(D.synced)>864e5;
+ return`<div class="ph"><div>${S.dv?`<button class="g s bk" onclick="rst();go()">← Back</button>`:''}<h1>${esc(t)}</h1><p class="sub${st?' er':''}">Data as of ${new Date(D.synced).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}${st?' · older than 24 hours':''}</p></div><div class="fl">${fl}</div></div>`}
+function pc(e){rst();S.dv=1;S.cls=e.dataset.c;go()}
+function pl(e){S.loc=S.loc==e.dataset.l?'':e.dataset.l;go()}
+function locs(sid){const r=rows(S.month,sid,1),ls=[...new Set(r.map(x=>x.loc))].sort();if(!ls.length)return'';
+ return`<section class="card"><h3 class="ct" style="padding:0 0 10px">By location</h3>${ls.map(l=>{const s=sum(r.filter(x=>x.loc==l)),p=pct(s.ac,s.tg);
+  return`<div class="lr${l==S.loc?' on':''}" data-l="${esc(l)}" onclick="pl(this)" onkeydown="if(event.key=='Enter')pl(this)" tabindex="0"><div class="lt"><b>${esc(l)}</b><span>${p.toFixed(0)}%</span></div><div class="bar"><i style="width:${Math.min(p,100)}%"></i></div><small>${inr(s.ac)} of ${inr(s.tg)} · ${s.done}/${s.n} customers achieved</small></div>`}).join('')}</section>`}
+function so(c){S.sd=S.sk==c?-S.sd:(['name','code','loc','sn'].includes(c)?1:-1);S.sk=c;tb()}
+function dl(){document.querySelectorAll('table').forEach(t=>{t.classList.add('rs');const h=[...t.rows[0].cells].map(c=>c.textContent.replace(/[↑↓]/g,'').trim());[...t.rows].slice(1).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))})}
+function stT(){return`<table class="rs"><tr><th>Staff</th><th class="n">Customers</th><th class="n">Target</th><th class="n">Achieved</th><th class="n">Progress</th></tr>${D.staff.map(u=>{const s=sum(rows(S.month,u.id));return`<tr class="clk" data-s="${u.id}" onclick="ps(this)" title="View customers"><td class="nm">${esc(u.name)} <small>›</small></td><td class="n">${s.n}</td><td class="n">${inr(s.tg)}</td><td class="n">${inr(s.ac)}</td><td class="n">${pct(s.ac,s.tg).toFixed(0)}%</td></tr>`}).join('')}</table>`}
+function dashTab(){if(S.dv)return ph(dt(),flt(S.sv||null))+detail();const r=rows(S.month);
+ return ph('Dashboard',flt())+kpis(r)+'<h2 class="sh">Classes</h2>'+cards(r)+`<div class="two">${locs()}<section class="card tc"><h3 class="ct">Staff <small>· select a name to see their customers</small></h3><div class="tw">${stT()}</div></section></div>`}
+function custTab(){return ph('Customers',`<input class="se" placeholder="Search by name or code" value="${esc(S.q)}" oninput="S.q=this.value;cl2()"><button onclick="fCust()">Add customer</button>`)+`<section class="card tc"><div id="cl" class="tw"></div></section>`}
+function clsTab(){return ph('Classes','<button onclick="fCls()">Add class</button>')+`<p class="hint">Changing a class amount affects future uploads only. Months already uploaded keep their saved targets.</p><section class="card tc"><div class="tw"><table class="rs"><tr><th>Class</th><th class="n">Monthly target</th><th></th></tr>${D.classes.map(c=>`<tr><td class="nm">${esc(c.name)}</td><td class="n">${inr(c.target)}</td><td class="n"><button class="g s" onclick="fCls(${c.id})">Edit</button></td></tr>`).join('')}</table></div></section>`}
+function stfTab(){return ph('Staff','<button onclick="fStf()">Add staff</button>')+`<p class="hint">Staff sign in with their name and a 4-digit PIN. Disabled staff cannot sign in.</p><section class="card tc"><div class="tw"><table class="rs"><tr><th>Name</th><th>PIN</th><th>Status</th><th></th></tr>${D.staff.map(u=>`<tr><td class="nm">${esc(u.name)}</td><td>${esc(u.pin)}</td><td>${u.active?'Active':'Disabled'}</td><td class="n"><button class="g s" onclick="fStf(${u.id})">Edit</button></td></tr>`).join('')}</table></div></section>`}
+function tpl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['MemberCode,Class,Location\nMCC3000,CLASS-A,Kannur\nMCC3037,CLASS-B,Thalassery\n'],{type:'text/csv'}));a.download='targets-template.csv';a.click()}
+const rst=()=>{S.dv=0;S.cls='';S.sv='';S.q='';S.f=''};
+const dt=()=>[S.sv?(D.staff.find(u=>u.id==S.sv)||{}).name:'',S.cls].filter(Boolean).join(' · ')||'All customers';
+const FB='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#064e3b"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#g)"/><circle cx="50" cy="50" r="27" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="9"/><circle cx="50" cy="50" r="27" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="127.2 169.6" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="7" fill="#fff"/></svg>');
+const LG=(c,s)=>`<img class="${c}" src="logo-192.png" width="${s}" height="${s}" alt="" onerror="this.onerror=null;this.src=FB">`;
+function ps(e){rst();S.dv=1;S.sv=+e.dataset.s;go()}
+function ps2(e){S.sv=S.sv==+e.dataset.s?'':+e.dataset.s;go()}
+function tp(){const p=$('#p'),s=p.type=='password';p.type=s?'text':'password';p.nextElementSibling.textContent=s?'Hide':'Show'}
+go();
+</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body></html>
